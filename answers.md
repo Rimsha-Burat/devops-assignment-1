@@ -504,3 +504,145 @@ cat /tmp/scp_test_received.txt
 The file was transferred successfully and its contents were verified.
 
 **Note:** Since a partner system was not available, localhost was used to demonstrate SSH authentication and SCP file transfer.
+
+
+
+# Part 6 – Shell Scripts and Cron Jobs
+
+## Task 1: System Report Script
+
+Created a shell script named `sys_report.sh` to display system information.
+
+**Commands used:**
+
+```bash
+nano scripts/sys_report.sh
+chmod +x scripts/sys_report.sh
+./scripts/sys_report.sh
+```
+
+The script displays:
+- Current date and time
+- Hostname
+- Linux system information
+- System uptime
+- Disk usage
+- Memory usage
+
+**Result:** The script executed successfully and displayed the system report.
+
+**Screenshot:** `screenshots/p6t1.png`
+
+## Task 2: Backup Script
+
+Created `backup_linux.sh` to copy a source folder into a timestamped backup folder.
+
+**Commands used:**
+
+```bash
+chmod +x scripts/backup_linux.sh
+mkdir -p projects/test_project
+echo "This is my backup test file." > projects/test_project/test.txt
+./scripts/backup_linux.sh projects/test_project backups
+./scripts/backup_linux.sh missing_folder backups
+```
+
+**Successful backup output:**
+
+```text
+Backup completed successfully!
+Backup saved at: backups/backup_20261130_174513
+```
+
+**Missing source output:**
+
+```text
+Error: Source folder does not exist!
+```
+
+**Result:** Both tests worked successfully. The script created a backup and displayed an error when the source folder was missing.
+
+**Screenshot:** `screenshots/p6t2.png`
+
+## Task 3: Website Status Check Script
+
+Created `site_check.sh` to check the local Apache website using curl.
+
+**Commands used:**
+
+```bash
+chmod +x scripts/site_check.sh
+sudo systemctl start apache2
+./scripts/site_check.sh
+sudo systemctl stop apache2
+./scripts/site_check.sh
+sudo systemctl start apache2
+```
+
+**Website running output:**
+
+```text
+Website is UP. HTTP Status: 200
+```
+
+**Website stopped output:**
+
+```text
+Website is DOWN. HTTP Status: 000
+```
+
+**Result:** The script correctly detected both website conditions.
+
+**Screenshots:**
+- `screenshots/p6t3.png`
+- `screenshots/p6t3-down.png`
+
+## Task 4: Cron Jobs
+
+Configured a cron job to run the system report automatically every two minutes.
+
+**Cron configuration:**
+
+```bash
+crontab -e
+```
+
+Added this line:
+
+```bash
+*/2 * * * * /home/Rimsha/devops-assignment-1/scripts/sys_report.sh >> /home/Rimsha/devops-assignment-1/logs/cron_report.txt 2>&1
+```
+
+Verified the cron job:
+
+```bash
+crontab -l
+```
+
+Checked the automatically generated report:
+
+```bash
+cat logs/cron_report.txt
+```
+
+**Result:** Cron executed the system report automatically and saved its output in `logs/cron_report.txt`.
+
+### Additional Cron Expressions
+
+**1. Run a job daily at 2:30 PM:**
+
+```text
+30 14 * * *
+```
+
+**2. Run a job every weekday at 6:00 AM:**
+
+```text
+0 6 * * 1-5
+```
+
+**Screenshot files:**
+- `screenshots/p6t4-1.png`
+- `screenshots/p6t4-2.png`
+
+**Conclusion:** I successfully created and tested three shell scripts and configured an automatic cron job in Ubuntu WSL.
