@@ -1,1 +1,2 @@
+Hello from Branch A!
 Hello from Branch B!
