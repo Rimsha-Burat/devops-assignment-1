@@ -292,3 +292,131 @@ git push
 - `052df26` – Add Git workflow notes for Part 3
 
 
+
+
+
+
+## Part 5: Services, Environment Variables and SSH
+
+### Task 1: Install and Manage Apache
+
+Installed Apache web server using:
+
+```bash
+sudo apt update
+sudo apt install apache2 -y
+```
+
+Started and checked the Apache service:
+
+```bash
+sudo service apache2 start
+sudo service apache2 status
+```
+
+Apache was successfully installed and showed `active (running)`.
+
+### Task 2: Test Apache and Check Logs
+
+Tested the local Apache webpage:
+
+```bash
+curl http://localhost
+```
+
+The default Apache Ubuntu page was displayed with the message "It works!"
+
+Checked Apache logs:
+
+```bash
+sudo journalctl -u apache2 --no-pager -n 10
+```
+
+The logs confirmed that Apache started successfully.
+
+### Task 3: Environment Variable
+
+Set the environment variable in the terminal:
+
+```bash
+export APP_ENV=development
+echo $APP_ENV
+```
+
+Configured the variable through systemd using an Apache service configuration file:
+
+```ini
+[Service]
+Environment="APP_ENV=development"
+```
+
+Reloaded systemd and restarted Apache:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart apache2
+```
+
+Verified the configuration:
+
+```bash
+sudo systemctl show apache2 --property=Environment
+```
+
+The output confirmed `APP_ENV=development`.
+
+### Task 4: Passwordless SSH
+
+Installed the SSH server:
+
+```bash
+sudo apt install openssh-server -y
+sudo systemctl start ssh
+sudo systemctl status ssh
+```
+
+Generated a separate SSH key:
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_localhost -C "Rimsha localhost"
+```
+
+Added the public key to authorized keys:
+
+```bash
+cat ~/.ssh/id_ed25519_localhost.pub >> ~/.ssh/authorized_keys
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
+
+Tested passwordless SSH login:
+
+```bash
+ssh -i ~/.ssh/id_ed25519_localhost Rimsha@localhost
+```
+
+The login was successful without entering the account password.
+
+### Task 5: SCP File Transfer
+
+Created a test file:
+
+```bash
+echo "This is my SCP file transfer test." > scp_test.txt
+```
+
+Transferred it using SCP:
+
+```bash
+scp -i ~/.ssh/id_ed25519_localhost scp_test.txt Rimsha@localhost:/tmp/scp_test_received.txt
+```
+
+Verified the transferred file:
+
+```bash
+cat /tmp/scp_test_received.txt
+```
+
+The file was transferred successfully and its contents were verified.
+
+**Note:** Since a partner system was not available, localhost was used to demonstrate SSH authentication and SCP file transfer.
