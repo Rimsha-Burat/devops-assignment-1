@@ -223,3 +223,72 @@ The `sudo apt update` command completed successfully. It fetched package informa
 
 ---
 
+
+
+# Part 3 – Git and GitHub
+
+## Task 1: Initialize and Configure Git
+
+I initialized my local Git repository and configured my identity.
+
+```bash
+git init
+git config --global user.name "Rimsha Iqbal"
+git config --global user.email "iqbalrimsha508@gmail.com"
+```
+
+## Task 2: Create Repository Files
+
+I created the following files:
+
+- README.md – describes the assignment repository.
+- answers.md – contains assignment answers.
+- .gitignore – prevents temporary and sensitive files from being tracked.
+
+I added ignore rules for log, temporary, backup and environment files.
+
+## Task 3: Verify Ignored Files
+
+I created test files and checked them using:
+
+```bash
+git status --ignored --short
+```
+
+Git correctly marked `test.log`, `test.tmp`, `secrets.env` and `part2/server.log` as ignored.
+
+## Task 4: Git Working Areas
+
+Git has three main areas:
+
+1. Working Directory – where files are created and edited.
+2. Staging Area – where files are prepared using `git add`.
+3. Repository – where changes are saved using `git commit`.
+
+I demonstrated these areas using `part3/git-notes.txt`.
+
+## Task 5: GitHub and SSH
+
+I created a public GitHub repository:
+
+https://github.com/Rimsha-Burat/devops-assignment-1
+
+I generated an ED25519 SSH key, added its public key to GitHub and successfully tested the connection using:
+
+```bash
+ssh -T git@github.com
+```
+
+I connected my local repository using SSH and uploaded my commits with:
+
+```bash
+git push -u origin main
+git push
+```
+
+## Commit History
+
+- `fd00070` – Add assignment files and Part 2 Linux work
+- `052df26` – Add Git workflow notes for Part 3
+
+
