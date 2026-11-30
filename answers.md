@@ -292,3 +292,89 @@ git push
 - `052df26` – Add Git workflow notes for Part 3
 
 
+
+
+
+# Part 4 – Branching, Merge Conflicts, Pull Requests and Issues
+
+## Task 1: Create a Branch and Fast-Forward Merge
+
+I created a feature branch and added a greeting file.
+
+```bash
+git switch -c feature-greeting
+echo "Hello from feature branch!" > greeting.txt
+git add greeting.txt
+git commit -m "Add greeting on feature branch"
+git switch main
+git merge feature-greeting
+git push
+```
+
+The merge was completed successfully using a fast-forward merge.
+
+## Task 2: Create and Resolve a Merge Conflict
+
+I created two branches from main:
+
+- greeting-conflict-a
+- greeting-conflict-b
+
+Both branches changed the same line in greeting.txt.
+
+Branch A greeting:
+
+```text
+Hello from Branch A!
+```
+
+Branch B greeting:
+
+```text
+Hello from Branch B!
+```
+
+I merged Branch A into Branch B and Git reported a content conflict.
+
+I resolved the conflict by keeping both greetings:
+
+```text
+Hello from Branch A!
+Hello from Branch B!
+```
+
+I staged and committed the resolved file:
+
+```bash
+git add greeting.txt
+git commit -m "Resolve greeting merge conflict and keep both greetings"
+git push origin greeting-conflict-b
+```
+
+## Task 3: Pull Request
+
+I created Pull Request #1 in my GitHub repository.
+
+Title: Merge greeting conflict branch
+
+Base branch: main
+
+Compare branch: greeting-conflict-b
+
+Link: https://github.com/Rimsha-Burat/devops-assignment-1/pull/1
+
+The Pull Request is open.
+
+## Task 4: GitHub Issue
+
+I created GitHub Issue #2 with the title:
+
+Add Part 6 notes
+
+Description: Please add the Part 6 notes covering shell scripts, backup scripts, website checking, and cron jobs.
+
+The issue will be closed through a commit message after completing Part 6.
+
+## Partner Collaboration
+
+I could not complete the partner fork, review and partner Pull Request task because I did not have a classmate available to collaborate. My own Pull Request demonstrates the Pull Request process, but it does not replace the partner collaboration requirement.
