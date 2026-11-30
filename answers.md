@@ -1,0 +1,225 @@
+# DevOps Assignment 1
+
+**Student Name:** Rimsha Iqbal  
+**GitHub Username:** Rimsha-Burat
+
+# Part 1 – DevOps Concepts
+
+## Task 1: Problems in the Traditional Development and Operations Setup
+
+1. **Slow software delivery:** Developers write the code, but operations teams handle deployment separately. This separation can cause delays and problems when releasing software.
+
+2. **Poor communication:** Developers and operations teams may blame each other when something goes wrong. DevOps improves teamwork and shared responsibility.
+
+## Task 2: Eight Stages of the DevOps Lifecycle and Free Tools
+
+| Stage | Description | Free Tool |
+|---|---|---|
+| 1. Plan | Plan project tasks and requirements. | GitHub Issues |
+| 2. Code | Write and manage source code. | Git |
+| 3. Build | Build the application. | GitHub Actions |
+| 4. Test | Check software for errors. | GitHub Actions |
+| 5. Release | Prepare a version for release. | GitHub Releases |
+| 6. Deploy | Install the application on a server. | SSH |
+| 7. Operate | Manage the running application. | Linux |
+| 8. Monitor | Check system activity and logs. | journalctl |
+
+## Task 3: Actions for the CALMS Pillars
+
+- **Culture:** Encourage teamwork and shared responsibility between developers and operations teams.
+- **Automation:** Use scripts to perform repeated tasks automatically.
+- **Lean:** Complete work in small steps and avoid unnecessary tasks.
+- **Measurement:** Measure results, errors, and software performance.
+- **Sharing:** Share knowledge, commands, and solutions with team members.
+
+## Task 4: DORA Metrics and the Three Ways
+
+**DORA Metrics:**
+
+- Deployment Frequency measures how often software is released.
+- Lead Time for Changes measures how long a code change takes to reach production.
+- Change Failure Rate measures how often a release causes problems.
+- Time to Restore Service measures how quickly a system recovers after a failure.
+
+Deployment Frequency and Lead Time for Changes measure delivery speed. Change Failure Rate and Time to Restore Service measure stability.
+
+**The Three Ways:**
+
+1. **Flow:** Release small changes regularly to improve the delivery process.
+2. **Feedback:** Use automated tests to identify problems quickly.
+3. **Continual Learning:** Conduct blameless reviews and learn from mistakes.
+
+---
+
+
+
+# Part 2 – Linux Command Line
+
+## Task 1: Create the Directory Structure
+
+**Commands used:**
+
+```bash
+mkdir -p ~/assignment/linux/data/reports
+mkdir -p ~/assignment/linux/data/archive
+ls -R ~/assignment/linux
+```
+
+**Output:**
+
+```text
+/home/Rimsha/assignment/linux:
+data
+
+/home/Rimsha/assignment/linux/data:
+archive  reports
+
+/home/Rimsha/assignment/linux/data/archive:
+
+/home/Rimsha/assignment/linux/data/reports:
+```
+
+**Screenshot:** `screenshots/p2t1.png`
+
+## Task 2: Create Files and Set Permissions
+
+**Commands used:**
+
+```bash
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l report.txt run.sh
+```
+
+**Actual output:**
+
+```text
+-rw-r----- 1 Rimsha Rimsha 0 Nov 30 14:14 report.txt
+-rwxr-xr-- 1 Rimsha Rimsha 0 Nov 30 14:14 run.sh
+```
+
+**Explanation:**
+
+- `report.txt` has permission 640: owner can read and write, group can read, and others have no permission.
+- `run.sh` has permission 754: owner can read, write and execute; group can read and execute; others can only read.
+
+**Screenshot:** `screenshots/p2t2.png`
+
+## Task 3: Search a Log File
+
+**Command used to create the log file:**
+
+```bash
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+```
+
+**Search commands:**
+
+```bash
+grep -c 'ERROR' server.log
+grep -c 'WARN' server.log
+grep 'ERROR' server.log | grep 'disk'
+```
+
+**Actual output:**
+
+```text
+5
+2
+ERROR disk full
+ERROR disk full
+ERROR disk full
+```
+
+**Answers:**
+
+- Total ERROR lines: 5
+- Total WARN lines: 2
+- ERROR lines containing the word disk: 3
+
+The `grep` command searches for matching text. The pipe (`|`) sends the output of one command to another command.
+
+**Screenshot:** `screenshots/p2t3.png`
+
+## Task 4: Run and Terminate a Background Process
+
+**First process:**
+
+```bash
+sleep 600 &
+ps -ef | grep '[s]leep 600'
+```
+
+**Actual process output:**
+
+```text
+Rimsha      1540    1148  0 14:20 pts/2    00:00:00 sleep 600
+```
+
+The process was stopped using:
+
+```bash
+kill 1540
+```
+
+**Second process:**
+
+```bash
+sleep 600 &
+ps -ef | grep '[s]leep 600'
+```
+
+**Actual process output:**
+
+```text
+Rimsha      1570    1148  0 14:20 pts/2    00:00:00 sleep 600
+```
+
+It was forcefully stopped using:
+
+```bash
+kill -9 1570
+```
+
+A final process check showed no matching process.
+
+**Explanation:** `kill` normally sends SIGTERM (signal 15), allowing a process to stop normally. `kill -9` sends SIGKILL (signal 9), which forcefully terminates it.
+
+**Screenshot:** `screenshots/p2t4.png`
+
+## Task 5: User, Groups and Sudo
+
+**Commands used:**
+
+```bash
+whoami
+groups
+sudo apt update
+```
+
+**Actual output of `whoami`:**
+
+```text
+Rimsha
+```
+
+**Actual output of `groups`:**
+
+```text
+Rimsha adm dialout cdrom floppy sudo audio dip video plugdev users netdev
+```
+
+The `sudo apt update` command completed successfully. It fetched package information and reported that 163 packages could be upgraded.
+
+**Explanation:**
+
+- `whoami` displays the current username.
+- `groups` displays the groups to which the current user belongs.
+- `sudo` runs a command with administrator privileges.
+
+**Screenshot:** `screenshots/p2t5.png`
+
+---
+
